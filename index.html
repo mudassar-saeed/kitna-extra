@@ -40,8 +40,8 @@ section{margin:0 0 54px}
 .under{font-size:17px;margin:16px 0 0}
 .stacks{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:42px 0 0;perspective:1000px}
 .stk{text-align:center}
-.stk .cap{display:block;font-size:12.5px;color:var(--muted);margin:0 0 4px}
-.stk b{display:block;font-size:18px;font-weight:700;font-variant-numeric:tabular-nums;margin:2px 0 0}
+.stk .cap{display:block;font-size:12.5px;color:var(--muted);margin:14px 0 0}
+.stk b{display:block;font-size:19px;font-weight:700;font-variant-numeric:tabular-nums;margin:3px 0 0}
 .stage{position:relative;width:132px;height:208px;margin:0 auto;transform-style:preserve-3d;transform:rotateX(60deg) rotateZ(-32deg)}
 .note{position:absolute;left:0;top:136px;width:132px;height:66px;border-radius:5px;border:1px solid rgba(0,0,0,.45);background:linear-gradient(135deg,#497a4f,#2f5134);box-shadow:0 1px 0 rgba(255,255,255,.08)}
 .paid .note{background:linear-gradient(135deg,#8c5245,#5f3328)}
@@ -98,8 +98,8 @@ footer{border-top:1px solid var(--line);padding-top:20px;font-size:12.5px;color:
 <p class="big" id="extra">Rs 0</p>
 <p class="under" id="under"></p>
 <div class="stacks">
-<div class="stk"><span class="cap">If you pay cash</span><div class="stage" id="s1"></div><b id="v1"></b></div>
-<div class="stk paid"><span class="cap">On this plan</span><div class="stage paid" id="s2"></div><b id="v2"></b></div>
+<div class="stk"><div class="stage" id="s1"></div><span class="cap">If you pay cash</span><b id="v1"></b></div>
+<div class="stk paid"><div class="stage paid" id="s2"></div><span class="cap">On this plan</span><b id="v2"></b></div>
 </div>
 <p class="legend"><span><i class="g"></i>The price of the thing</span><span><i class="o"></i>What the plan adds on top</span></p>
 </section>
