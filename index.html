@@ -46,6 +46,14 @@ section{margin:0 0 54px}
 .note{position:absolute;left:0;top:136px;width:132px;height:66px;border-radius:5px;border:1px solid rgba(0,0,0,.45);background:linear-gradient(135deg,#497a4f,#2f5134);box-shadow:0 1px 0 rgba(255,255,255,.08)}
 .paid .note{background:linear-gradient(135deg,#8c5245,#5f3328)}
 .paid .note.over{background:linear-gradient(135deg,#ff9b86,#cf5d49)}
+.note:nth-child(even){filter:brightness(1.07)}
+.note.top{overflow:hidden;background:radial-gradient(ellipse 30px 20px at 70% 50%,rgba(255,255,255,.14),transparent 70%),repeating-linear-gradient(115deg,rgba(255,255,255,.06) 0 2px,transparent 2px 5px),repeating-linear-gradient(0deg,rgba(0,0,0,.08) 0 1px,transparent 1px 4px),linear-gradient(135deg,#56895c,#2f5436)}
+.paid .note.top{background:radial-gradient(ellipse 30px 20px at 70% 50%,rgba(255,255,255,.14),transparent 70%),repeating-linear-gradient(115deg,rgba(255,255,255,.06) 0 2px,transparent 2px 5px),repeating-linear-gradient(0deg,rgba(0,0,0,.08) 0 1px,transparent 1px 4px),linear-gradient(135deg,#8d5346,#5e3227)}
+.paid .note.top.over{background:radial-gradient(ellipse 30px 20px at 70% 50%,rgba(255,255,255,.18),transparent 70%),repeating-linear-gradient(115deg,rgba(255,255,255,.08) 0 2px,transparent 2px 5px),repeating-linear-gradient(0deg,rgba(0,0,0,.07) 0 1px,transparent 1px 4px),linear-gradient(135deg,#ffa38f,#d05f4a)}
+.note.top:before{content:"";position:absolute;left:13%;top:50%;transform:translateY(-50%);width:24px;height:32px;border-radius:50%;background:radial-gradient(circle at 38% 34%,rgba(255,255,255,.26),rgba(0,0,0,.18));border:1px solid rgba(255,255,255,.14)}
+.note.top:after{content:"";position:absolute;right:27%;top:0;bottom:0;width:4px;background:repeating-linear-gradient(0deg,rgba(255,255,255,.32) 0 3px,rgba(255,255,255,.05) 3px 6px)}
+.stage:before{content:"";position:absolute;left:-8%;top:142px;width:116%;height:60px;border-radius:10px;background:rgba(0,0,0,.55);filter:blur(11px);transform:translateZ(-8px)}
+.hint{font-size:12.5px;color:#7a7066;margin:10px 0 0}
 .legend{font-size:13px;color:var(--muted);margin:18px 0 0;display:flex;gap:16px;flex-wrap:wrap}
 .legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:middle}
 .legend i.g{background:#497a4f}.legend i.o{background:#ff9b86}
@@ -102,6 +110,7 @@ footer{border-top:1px solid var(--line);padding-top:20px;font-size:12.5px;color:
 <div class="stk paid"><div class="stage paid" id="s2"></div><span class="cap">On this plan</span><b id="v2"></b></div>
 </div>
 <p class="legend"><span><i class="g"></i>The price of the thing</span><span><i class="o"></i>What the plan adds on top</span></p>
+<p class="hint">Move your cursor, or tilt your phone, to turn the stacks.</p>
 </section>
 <section>
 <div class="step"><em>03</em><span>The rate nobody quotes you</span></div>
@@ -131,7 +140,7 @@ function num(i){return +(String($(i).value).replace(/[^0-9.]/g,""))||0}
 function irr(pr,pay,n){if(pr<=0||pay<=0||n<=0){return 0}if(pay*n<=pr){return 0}var lo=0,hi=2,i,mid,pv;for(i=0;i<160;i++){mid=(lo+hi)/2;pv=pay*(1-Math.pow(1+mid,-n))/mid;if(pv>pr){lo=mid}else{hi=mid}}return (lo+hi)/2}
 function caret(el,db){var s=el.value,pos=0,count=0,ch;while(pos<s.length&&count<db){ch=s.charCodeAt(pos);if(ch>=48&&ch<=57){count++}pos++}try{el.setSelectionRange(pos,pos)}catch(e){}}
 var MAXN=30;
-function notes(el,amount,ref,baseAmount){var n=Math.max(2,Math.min(MAXN,Math.round(amount/ref*MAXN)));var base=(baseAmount==null)?n:Math.max(0,Math.min(n,Math.round(baseAmount/ref*MAXN)));var h="",i;for(i=0;i<n;i++){h+='<i class="note'+((i>=base)?" over":"")+'" style="transform:translateZ('+(i*5)+'px)"></i>'}el.innerHTML=h}
+function notes(el,amount,ref,baseAmount){var n=Math.max(2,Math.min(MAXN,Math.round(amount/ref*MAXN)));var base=(baseAmount==null)?n:Math.max(0,Math.min(n,Math.round(baseAmount/ref*MAXN)));var h="",i;for(i=0;i<n;i++){h+='<i class="note'+((i>=base)?" over":"")+((i===n-1)?" top":"")+'" style="transform:translateZ('+(i*5)+'px)"></i>'}el.innerHTML=h}
 var shown=0,raf=null;
 function roll(to,mode){if(raf){cancelAnimationFrame(raf)}var el=$("extra");if(mode==="free"){shown=0;el.textContent="Nothing extra";return}if(mode==="check"){shown=0;el.textContent="Check the numbers";return}var pre=(mode==="save")?"You save ":"";var from=shown,t0=null,dur=420;
 function step(ts){if(!t0){t0=ts}var k=Math.min(1,(ts-t0)/dur);var e=1-Math.pow(1-k,3);var v=from+(to-from)*e;el.textContent=pre+rs(v);if(k<1){raf=requestAnimationFrame(step)}else{shown=to}}
@@ -179,6 +188,14 @@ return '<div class="'+cls+'"><div class="t"><span>'+x.t+'</span><b>'+rs(x.tot)+'
 ["cash","adv","mon"].forEach(function(i){$(i).addEventListener("input",function(){var el=this;var sel=el.selectionStart||0;var db=el.value.slice(0,sel).replace(/[^0-9]/g,"").length;var v=el.value.replace(/[^0-9]/g,"");el.value=v?fmt(+v):"";caret(el,db);calc()})});
 $("n").addEventListener("input",function(){this.value=this.value.replace(/[^0-9]/g,"");calc()});
 $("fee").addEventListener("input",function(){var v=this.value.replace(/[^0-9.]/g,"");var k=v.indexOf(".");if(k>-1){v=v.slice(0,k+1)+v.slice(k+1).split(".").join("")}this.value=v;calc()});
+var bX=60,bZ=-32,cX=bX,cZ=bZ,tX=bX,tZ=bZ,stages=null;
+function tiltTo(x,y){var w=window.innerWidth||1,h=window.innerHeight||1;tX=bX-((y/h)-0.5)*24;tZ=bZ+((x/w)-0.5)*36}
+function tick(){cX+=(tX-cX)*0.07;cZ+=(tZ-cZ)*0.07;if(!stages){stages=document.querySelectorAll(".stage")}for(var i=0;i<stages.length;i++){stages[i].style.transform="rotateX("+cX.toFixed(2)+"deg) rotateZ("+cZ.toFixed(2)+"deg)"}requestAnimationFrame(tick)}
+if(!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)){
+document.addEventListener("pointermove",function(e){tiltTo(e.clientX,e.clientY)},{passive:true});
+document.addEventListener("touchmove",function(e){if(e.touches&&e.touches[0]){tiltTo(e.touches[0].clientX,e.touches[0].clientY)}},{passive:true});
+window.addEventListener("deviceorientation",function(e){if(e.gamma!=null){var g=Math.max(-28,Math.min(28,e.gamma));var b=Math.max(-20,Math.min(20,(e.beta==null?45:e.beta)-45));tZ=bZ+g*1.1;tX=bX-b*0.6}},{passive:true});
+requestAnimationFrame(tick)}
 setChip(0);calc();
 </script>
 </body>
