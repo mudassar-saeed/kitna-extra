@@ -32,6 +32,7 @@ h1{font-size:clamp(30px,6vw,46px);font-weight:800;letter-spacing:-0.035em;line-h
 .lead{color:var(--muted);font-size:15px;margin:0 0 6px}
 .big{font-size:clamp(50px,14vw,112px);font-weight:800;letter-spacing:-0.045em;line-height:1;margin:0;color:var(--hot);font-variant-numeric:tabular-nums;transition:color .3s}
 .big.free{color:var(--good)}
+.big.wait{color:var(--muted);font-size:clamp(34px,7vw,56px);letter-spacing:-0.02em}
 .under{font-size:clamp(16px,2.4vw,19px);margin:18px 0 0;max-width:44ch;color:var(--cream)}
 .rates{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:34px 0 0}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
@@ -119,28 +120,40 @@ function rs(v){return "Rs " + fmt(v)}
 function num(i){return +(String($(i).value).replace(/[^0-9.]/g,""))||0}
 function irr(pr,pay,n){if(pr<=0||pay<=0||n<=0){return 0}if(pay*n<=pr){return 0}var lo=0,hi=2,i,mid,pv;for(i=0;i<160;i++){mid=(lo+hi)/2;pv=pay*(1-Math.pow(1+mid,-n))/mid;if(pv>pr){lo=mid}else{hi=mid}}return (lo+hi)/2}
 var shown=0,raf=null;
-function roll(to,free){if(raf){cancelAnimationFrame(raf)}var el=$("extra");if(free){shown=to;el.textContent="Nothing extra";return}var from=shown,t0=null,dur=420;
-function step(ts){if(!t0){t0=ts}var k=Math.min(1,(ts-t0)/dur);var e=1-Math.pow(1-k,3);var v=from+(to-from)*e;el.textContent=rs(v);if(k<1){raf=requestAnimationFrame(step)}else{shown=to}}
+function roll(to,mode){if(raf){cancelAnimationFrame(raf)}var el=$("extra");if(mode==="free"){shown=0;el.textContent="Nothing extra";return}var pre=(mode==="save")?"You save ":"";var from=shown,t0=null,dur=420;
+function step(ts){if(!t0){t0=ts}var k=Math.min(1,(ts-t0)/dur);var e=1-Math.pow(1-k,3);var v=from+(to-from)*e;el.textContent=pre+rs(v);if(k<1){raf=requestAnimationFrame(step)}else{shown=to}}
 raf=requestAnimationFrame(step)}
 function calc(){
 var c=num("cash"),a=num("adv"),m=num("mon"),n=num("n"),fp=num("fee");
 var fee=c*fp/100,total=a+m*n+fee,extra=total-c,years=n/12;
-var flat=(c>0&&years>0)?(extra/c)/years*100:0;
-var fin=c-a-fee,r=irr(fin,m,n),apr=(Math.pow(1+r,12)-1)*100;
-var free=extra<=Math.max(50,c*0.004);
-$("extra").className=free?"big free":"big";
-$("lead").textContent=free?"On these numbers":"This plan costs you";
-roll(extra,free);
-var wasted=m>0?extra/m:0;
-$("under").textContent=free?"This one really is free. You pay the cash price and nothing more, so take it.":"You pay "+rs(total)+" for something priced at "+rs(c)+". That is "+wasted.toFixed(1)+" months of instalments buying you nothing.";
-$("flat").textContent=(flat>0?flat.toFixed(1):"0.0")+"% a year";
-$("apr").textContent=((apr>0&&isFinite(apr))?apr.toFixed(1):"0.0")+"% a year";
+var tol=Math.max(50,c*0.004);
+var el=$("extra");
+if(c<=0||n<=0||m<=0){
+if(raf){cancelAnimationFrame(raf)}shown=0;
+el.className="big wait";el.textContent="Not enough yet";
+$("lead").textContent="Fill in the plan";
+$("under").textContent=(c<=0)?"Start with the cash price, the amount the shop asks if you pay today.":"Add the monthly instalment and how many months the plan runs.";
+$("flat").textContent="Not yet";$("apr").textContent="Not yet";
+$("bars").innerHTML="";$("work").innerHTML="";return}
+var mode=(extra>tol)?"cost":((extra< -tol)?"save":"free");
+el.className=(mode==="cost")?"big":"big free";
+$("lead").textContent=(mode==="cost")?"This plan costs you":"On these numbers";
+roll(Math.abs(extra),mode);
+if(mode==="cost"){$("under").textContent="You pay "+rs(total)+" for something priced at "+rs(c)+". That is "+(extra/m).toFixed(1)+" months of instalments buying you nothing."}
+else if(mode==="save"){$("under").textContent="The plan totals "+rs(total)+" against a cash price of "+rs(c)+". On these numbers the instalments are the cheaper way to buy it, so check the figures with the seller."}
+else{$("under").textContent="This one really is free. You pay the cash price and nothing more, so take it."}
+var flat=(extra/c)/years*100;
+$("flat").textContent=((Math.abs(flat)<0.05)?"0.0":flat.toFixed(1))+"% a year";
+var fin=c-a-fee;
+if(fin<=0){$("apr").textContent="Not meaningful"}
+else if(m*n<=fin){$("apr").textContent="0.0% a year"}
+else{var r=irr(fin,m,n);var apr=(Math.pow(1+r,12)-1)*100;$("apr").textContent=(!isFinite(apr)||apr>999)?"Over 999% a year":(apr.toFixed(1)+"% a year")}
 var mx=Math.max(c,total)||1;
 var h="";
 h+='<div class="barrow"><div class="barlbl"><span>Cash price</span><b>'+rs(c)+'</b></div><div class="bar cash"><i style="width:'+(c/mx*100)+'%"></i></div></div>';
 h+='<div class="barrow"><div class="barlbl"><span>Total you pay</span><b>'+rs(total)+'</b></div><div class="bar paid"><i style="width:'+(total/mx*100)+'%"></i></div></div>';
 $("bars").innerHTML=h;
-var rows=[["Advance paid now",rs(a)],["Processing fee at "+fp+" percent",rs(fee)],[n+" payments of "+rs(m),rs(m*n)],["Total you pay",rs(total)],["Cash price",rs(c)],["Extra over cash",rs(extra)],["Amount actually financed",rs(fin)],["Rate per month on the shrinking balance",(r*100).toFixed(2)+"%"]];
+var rows=[["Advance paid now",rs(a)],["Processing fee at "+fp+" percent",rs(fee)],[n+" payments of "+rs(m),rs(m*n)],["Total you pay",rs(total)],["Cash price",rs(c)],[(extra<0?"Saving against cash":"Extra over cash"),rs(Math.abs(extra))],["Amount actually financed",rs(Math.max(0,fin))]];
 $("work").innerHTML=rows.map(function(x){return "<tr><td>"+x[0]+"</td><td>"+x[1]+"</td></tr>"}).join("");
 }
 function setChip(k){var b=$("chips").children,i;for(i=0;i<b.length;i++){b[i].setAttribute("aria-pressed",i===k?"true":"false")}}
