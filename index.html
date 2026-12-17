@@ -133,7 +133,7 @@ function caret(el,db){var s=el.value,pos=0,count=0,ch;while(pos<s.length&&count<
 var MAXN=30;
 function notes(el,amount,ref,baseAmount){var n=Math.max(2,Math.min(MAXN,Math.round(amount/ref*MAXN)));var base=(baseAmount==null)?n:Math.max(0,Math.min(n,Math.round(baseAmount/ref*MAXN)));var h="",i;for(i=0;i<n;i++){h+='<i class="note'+((i>=base)?" over":"")+'" style="transform:translateZ('+(i*5)+'px)"></i>'}el.innerHTML=h}
 var shown=0,raf=null;
-function roll(to,mode){if(raf){cancelAnimationFrame(raf)}var el=$("extra");if(mode==="free"){shown=0;el.textContent="Nothing extra";return}var pre=(mode==="save")?"You save ":"";var from=shown,t0=null,dur=420;
+function roll(to,mode){if(raf){cancelAnimationFrame(raf)}var el=$("extra");if(mode==="free"){shown=0;el.textContent="Nothing extra";return}if(mode==="check"){shown=0;el.textContent="Check the numbers";return}var pre=(mode==="save")?"You save ":"";var from=shown,t0=null,dur=420;
 function step(ts){if(!t0){t0=ts}var k=Math.min(1,(ts-t0)/dur);var e=1-Math.pow(1-k,3);var v=from+(to-from)*e;el.textContent=pre+rs(v);if(k<1){raf=requestAnimationFrame(step)}else{shown=to}}
 raf=requestAnimationFrame(step)}
 function calc(){
@@ -145,12 +145,12 @@ $("lead").textContent="Fill in the plan";
 $("under").textContent=(c<=0)?"Start with the cash price, the amount the shop asks if you pay today.":"Add the monthly instalment and how many months the plan runs.";
 $("flat").textContent="Not yet";$("apr").textContent="Not yet";$("bars").innerHTML="";$("work").innerHTML="";
 $("s1").innerHTML="";$("s2").innerHTML="";$("v1").textContent="";$("v2").textContent="";return}
-var mode=(extra>tol)?"cost":((extra< -tol)?"save":"free");
-el.className=(mode==="cost")?"big":"big free";
-$("lead").textContent=(mode==="cost")?"This plan costs you":"On these numbers";
+var ratio=total/c;var mode=(extra>tol)?"cost":((ratio<0.85)?"check":((extra< -tol)?"save":"free"));
+el.className=(mode==="cost")?"big":((mode==="check")?"big wait":"big free");
+$("lead").textContent=(mode==="cost")?"This plan costs you":((mode==="check")?"Something is off":"On these numbers");
 roll(Math.abs(extra),mode);
 if(mode==="cost"){$("under").textContent="You pay "+rs(total)+" for something priced at "+rs(c)+". That is "+(extra/m).toFixed(1)+" months of instalments buying you nothing."}
-else if(mode==="save"){$("under").textContent="The plan totals "+rs(total)+" against a cash price of "+rs(c)+". On these numbers the instalments are the cheaper way to buy it, so check the figures with the seller."}
+else if(mode==="check"){$("under").textContent="The plan totals "+rs(total)+" against a cash price of "+rs(c)+". A plan costing far less than paying cash does not happen in practice, so one of these figures is almost certainly mistyped. Check the cash price first."}else if(mode==="save"){$("under").textContent="The plan totals "+rs(total)+" against a cash price of "+rs(c)+", so it is slightly cheaper than paying cash. That is unusual, so confirm both figures with the seller before you sign."}
 else{$("under").textContent="This one really is free. You pay the cash price and nothing more, so take it."}
 var flat=(extra/c)/years*100;
 $("flat").textContent=((Math.abs(flat)<0.05)?"0.0":flat.toFixed(1))+"% a year";
@@ -158,6 +158,7 @@ var fin=c-a-fee;
 if(fin<=0){$("apr").textContent="Not meaningful"}
 else if(m*n<=fin){$("apr").textContent="0.0% a year"}
 else{var r=irr(fin,m,n);var apr=(Math.pow(1+r,12)-1)*100;$("apr").textContent=(!isFinite(apr)||apr>999)?"Over 999% a year":(apr.toFixed(1)+"% a year")}
+if(mode==="check"){$("flat").textContent="Not meaningful";$("apr").textContent="Not meaningful"}
 var mx=Math.max(c,total)||1;
 notes($("s1"),c,mx,null);notes($("s2"),total,mx,c);
 $("v1").textContent=rs(c);$("v2").textContent=rs(total);
