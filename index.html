@@ -21,7 +21,7 @@ h1{font-size:clamp(30px,6vw,46px);font-weight:800;letter-spacing:-0.035em;line-h
 .chips button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#19120a;font-weight:600}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px}
 .fields{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.f label{display:block;font-size:13px;color:var(--muted);margin:0 0 7px;white-space:nowrap}
+.f label{display:block;font-size:13px;color:var(--muted);margin:0 0 7px}
 .ip{position:relative;display:block}
 .ip .pre{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:15px;pointer-events:none}
 .ip input{width:100%;background:#120d0b;border:1px solid var(--line);border-radius:11px;color:var(--cream);font-size:18px;font-weight:600;padding:13px 13px 13px 38px;font-family:inherit;font-variant-numeric:tabular-nums;transition:border-color .18s,box-shadow .18s;-moz-appearance:textfield}
@@ -52,7 +52,7 @@ h1{font-size:clamp(30px,6vw,46px);font-weight:800;letter-spacing:-0.035em;line-h
 .exhibit{margin:48px 0 0;border-top:1px solid var(--line);padding-top:34px}
 .exhibit h2{font-size:clamp(21px,3.6vw,27px);font-weight:700;letter-spacing:-0.02em;margin:0 0 8px;max-width:22ch}
 .exhibit p.sub{color:var(--muted);font-size:15px;margin:0 0 22px;max-width:52ch}
-.plan{display:grid;grid-template-columns:118px 1fr 104px;gap:12px;align-items:center;margin-bottom:11px;font-size:14px}
+.plan{display:grid;grid-template-columns:110px 1fr 104px;gap:12px;align-items:center;margin-bottom:11px;font-size:14px}
 .plan .t{color:var(--muted)}
 .plan .v{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
 .plan .track{height:12px;border-radius:6px;background:#1d1613;overflow:hidden}
@@ -69,106 +69,7 @@ table{width:100%;border-collapse:collapse;margin:16px 0 0;font-size:14px}
 td{padding:9px 0;border-bottom:1px solid #201914;color:var(--muted)}
 td:last-child{text-align:right;color:var(--cream);font-variant-numeric:tabular-nums}
 footer{margin:46px 0 0;border-top:1px solid var(--line);padding-top:20px;font-size:12.5px;color:#7d7266;line-height:1.7}
-@media(max-width:600px){.wrap{padding:28px 18px 60px}.fields{grid-template-columns:1fr}.rates{grid-template-columns:1fr}.plan{grid-template-columns:96px 1fr 92px;font-size:13px}}
-</style>
-</head>
-<body>
-<div class="wrap">
-<p class="brand">Kitna Extra</p>
-<h1>That 0% plan is not 0%.</h1>
-<p class="tagline">Every shop in Pakistan advertises easy instalments. Put the numbers in and see what the plan actually costs you, before you sign anything.</p>
-<p class="sec">Try a real offer</p>
-<div class="chips" id="chips"></div>
-<div class="panel"><div class="fields">
-<div class="f"><label for="cash">Cash price</label><span class="ip"><span class="pre">Rs</span><input id="cash" type="text" inputmode="numeric" value="159,900"></span></div>
-<div class="f"><label for="adv">Advance paid now</label><span class="ip"><span class="pre">Rs</span><input id="adv" type="text" inputmode="numeric" value="0"></span></div>
-<div class="f"><label for="mon">Each monthly instalment</label><span class="ip"><span class="pre">Rs</span><input id="mon" type="text" inputmode="numeric" value="7,595"></span></div>
-<div class="f"><label for="n">Number of months</label><span class="ip plain"><input id="n" type="text" inputmode="numeric" value="36"></span></div>
-<div class="f"><label for="fee">Processing fee</label><span class="ip plain"><input id="fee" type="text" inputmode="decimal" value="2.5"></span></div>
-</div></div>
-<div class="verdict">
-<p class="lead" id="lead">This plan costs you</p>
-<p class="big" id="extra">Rs 0</p>
-<p class="under" id="under"></p>
-<div class="rates">
-<div class="card"><div class="lbl">What it sounds like</div><div class="n" id="flat">0%</div><div class="note">The flat rate. Extra divided by the price, spread over the term. This is the number sellers quote.</div></div>
-<div class="card truth"><div class="lbl">What you actually pay</div><div class="n" id="apr">0%</div><div class="note">The real annual rate on your payment schedule, the way a bank would have to quote it.</div></div>
-</div>
-<p class="why">The second number is higher because you never hold the full amount for the full term. You are paying it back from month one, so the money you still owe keeps shrinking while the charge does not.</p>
-<div class="bars" id="bars"></div>
-<details><summary>Show the working</summary><table id="work"></table></details>
-</div>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kitna Extra</title>
-<meta name="description" content="That 0% markup instalment plan is not 0%. See what it really costs you, before you sign.">
-<style>
-:root{--bg:#0e0b09;--surface:#191310;--line:#2b211b;--cream:#f7f2e8;--muted:#a79a8c;--gold:#e5b94e;--hot:#ff8a73;--good:#7ddf8f}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--cream);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
-.wrap{max-width:860px;margin:0 auto;padding:40px 22px 72px}
-.brand{font-size:13px;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);margin:0 0 14px}
-h1{font-size:clamp(30px,6vw,46px);font-weight:800;letter-spacing:-0.035em;line-height:1.08;margin:0 0 12px;max-width:16ch}
-.tagline{color:var(--muted);font-size:clamp(15px,2.4vw,18px);margin:0 0 34px;max-width:48ch}
-.sec{font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 32px}
-.chips button{background:transparent;color:var(--cream);border:1px solid var(--line);border-radius:999px;padding:9px 15px;font-size:13.5px;font-family:inherit;cursor:pointer;transition:background .18s,border-color .18s,color .18s}
-.chips button:hover{border-color:#6b5745;background:#1b1512}
-.chips button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#19120a;font-weight:600}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px}
-.fields{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.f label{display:block;font-size:13px;color:var(--muted);margin:0 0 7px;white-space:nowrap}
-.ip{position:relative;display:block}
-.ip .pre{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:15px;pointer-events:none}
-.ip input{width:100%;background:#120d0b;border:1px solid var(--line);border-radius:11px;color:var(--cream);font-size:18px;font-weight:600;padding:13px 13px 13px 38px;font-family:inherit;font-variant-numeric:tabular-nums;transition:border-color .18s,box-shadow .18s;-moz-appearance:textfield}
-.ip.plain input{padding-left:13px}
-.ip input::-webkit-outer-spin-button,.ip input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
-.ip input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(229,185,78,0.14)}
-.verdict{margin:40px 0 0}
-.lead{color:var(--muted);font-size:15px;margin:0 0 6px}
-.big{font-size:clamp(50px,14vw,112px);font-weight:800;letter-spacing:-0.045em;line-height:1;margin:0;color:var(--hot);font-variant-numeric:tabular-nums;transition:color .3s}
-.big.free{color:var(--good)}
-.under{font-size:clamp(16px,2.4vw,19px);margin:18px 0 0;max-width:44ch;color:var(--cream)}
-.rates{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:34px 0 0}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
-.card.truth{border-color:#5c3a33}
-.card .lbl{font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted)}
-.card .n{font-size:clamp(26px,5vw,34px);font-weight:700;margin:8px 0 0;font-variant-numeric:tabular-nums}
-.card.truth .n{color:var(--hot)}
-.card .note{font-size:13px;color:var(--muted);margin:10px 0 0;line-height:1.5}
-.why{font-size:14px;color:var(--muted);margin:14px 0 0;max-width:62ch}
-.bars{margin:34px 0 0}
-.barrow{margin-bottom:14px}
-.barlbl{display:flex;justify-content:space-between;gap:12px;font-size:14px;margin:0 0 6px}
-.barlbl b{font-weight:600;font-variant-numeric:tabular-nums}
-.bar{height:14px;border-radius:7px;background:#1d1613;overflow:hidden}
-.bar i{display:block;height:100%;border-radius:7px;transition:width .45s cubic-bezier(.4,0,.2,1)}
-.bar.cash i{background:#6c8f6b}
-.bar.paid i{background:var(--hot)}
-.exhibit{margin:48px 0 0;border-top:1px solid var(--line);padding-top:34px}
-.exhibit h2{font-size:clamp(21px,3.6vw,27px);font-weight:700;letter-spacing:-0.02em;margin:0 0 8px;max-width:22ch}
-.exhibit p.sub{color:var(--muted);font-size:15px;margin:0 0 22px;max-width:52ch}
-.plan{display:grid;grid-template-columns:118px 1fr 104px;gap:12px;align-items:center;margin-bottom:11px;font-size:14px}
-.plan .t{color:var(--muted)}
-.plan .v{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
-.plan .track{height:12px;border-radius:6px;background:#1d1613;overflow:hidden}
-.plan .track i{display:block;height:100%;border-radius:6px;background:#4b6b4f}
-.plan.worst .track i{background:var(--hot)}
-.plan.worst .v{color:var(--hot)}
-.punch{font-size:16px;margin:20px 0 0;max-width:50ch}
-details{margin:34px 0 0;border-top:1px solid var(--line);padding-top:18px}
-summary{cursor:pointer;font-size:14px;color:var(--muted);list-style:none}
-summary::-webkit-details-marker{display:none}
-summary:before{content:"+ ";color:var(--gold)}
-details[open] summary:before{content:"- "}
-table{width:100%;border-collapse:collapse;margin:16px 0 0;font-size:14px}
-td{padding:9px 0;border-bottom:1px solid #201914;color:var(--muted)}
-td:last-child{text-align:right;color:var(--cream);font-variant-numeric:tabular-nums}
-footer{margin:46px 0 0;border-top:1px solid var(--line);padding-top:20px;font-size:12.5px;color:#7d7266;line-height:1.7}
-@media(max-width:600px){.wrap{padding:28px 18px 60px}.fields{grid-template-columns:1fr}.rates{grid-template-columns:1fr}.plan{grid-template-columns:96px 1fr 92px;font-size:13px}}
+@media(max-width:600px){.wrap{padding:28px 18px 60px}.fields{grid-template-columns:1fr}.rates{grid-template-columns:1fr}.plan{grid-template-columns:92px 1fr 92px;font-size:13px}}
 </style>
 </head>
 <body>
@@ -216,10 +117,10 @@ function $(i){return document.getElementById(i)}
 function fmt(v){return Math.round(v).toLocaleString("en-US")}
 function rs(v){return "Rs " + fmt(v)}
 function num(i){return +(String($(i).value).replace(/[^0-9.]/g,""))||0}
-function irr(pr,pay,n){if(pr<=0||pay<=0||n<=0)return 0;if(pay*n<=pr)return 0;var lo=0,hi=2,i,mid,pv;for(i=0;i<160;i++){mid=(lo+hi)/2;pv=pay*(1-Math.pow(1+mid,-n))/mid;if(pv>pr){lo=mid}else{hi=mid}}return (lo+hi)/2}
+function irr(pr,pay,n){if(pr<=0||pay<=0||n<=0){return 0}if(pay*n<=pr){return 0}var lo=0,hi=2,i,mid,pv;for(i=0;i<160;i++){mid=(lo+hi)/2;pv=pay*(1-Math.pow(1+mid,-n))/mid;if(pv>pr){lo=mid}else{hi=mid}}return (lo+hi)/2}
 var shown=0,raf=null;
-function roll(to,free){if(raf)cancelAnimationFrame(raf);var el=$("extra");if(free){shown=to;el.textContent="Nothing extra";return}var from=shown,t0=null,dur=420;
-function step(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/dur);var e=1-Math.pow(1-k,3);var v=from+(to-from)*e;el.textContent=rs(v);if(k<1){raf=requestAnimationFrame(step)}else{shown=to}}
+function roll(to,free){if(raf){cancelAnimationFrame(raf)}var el=$("extra");if(free){shown=to;el.textContent="Nothing extra";return}var from=shown,t0=null,dur=420;
+function step(ts){if(!t0){t0=ts}var k=Math.min(1,(ts-t0)/dur);var e=1-Math.pow(1-k,3);var v=from+(to-from)*e;el.textContent=rs(v);if(k<1){raf=requestAnimationFrame(step)}else{shown=to}}
 raf=requestAnimationFrame(step)}
 function calc(){
 var c=num("cash"),a=num("adv"),m=num("mon"),n=num("n"),fp=num("fee");
