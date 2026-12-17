@@ -152,8 +152,10 @@ var ph=Q.map(function(x){var w=x.tot/qmax*100;var cls=(x.tot===qmax)?"plan worst
 return '<div class="'+cls+'"><span class="t">'+x.t+'</span><span class="track"><i style="width:'+w+'%"></i></span><span class="v">'+rs(x.tot)+'</span></div>';
 }).join("");
 $("plans").innerHTML=ph;
-["cash","adv","mon"].forEach(function(i){$(i).addEventListener("input",function(){var v=String(this.value).replace(/[^0-9]/g,"");this.value=v?fmt(+v):"";calc()})});
-["n","fee"].forEach(function(i){$(i).addEventListener("input",calc)});
+function caret(el,db){var s=el.value,pos=0,count=0,ch;while(pos<s.length&&count<db){ch=s.charCodeAt(pos);if(ch>=48&&ch<=57){count++}pos++}try{el.setSelectionRange(pos,pos)}catch(e){}}
+["cash","adv","mon"].forEach(function(i){$(i).addEventListener("input",function(){var el=this;var sel=el.selectionStart||0;var db=el.value.slice(0,sel).replace(/[^0-9]/g,"").length;var v=el.value.replace(/[^0-9]/g,"");el.value=v?fmt(+v):"";caret(el,db);calc()})});
+$("n").addEventListener("input",function(){this.value=this.value.replace(/[^0-9]/g,"");calc()});
+$("fee").addEventListener("input",function(){var v=this.value.replace(/[^0-9.]/g,"");var k=v.indexOf(".");if(k>-1){v=v.slice(0,k+1)+v.slice(k+1).split(".").join("")}this.value=v;calc()});
 setChip(0);calc();
 </script>
 </body>
